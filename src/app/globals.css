@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0B1730;
+  --color-navy-800: #132347;
+  --color-navy-700: #1A2F5C;
+  --color-navy-950: #071022;
+  --color-royal: #2563EB;
+  --color-royal-600: #1D4ED8;
+  --color-royal-soft: #EFF6FF;
+  --color-teal: #0D9488;
+  --color-teal-400: #2DD4BF;
+  --color-teal-500: #14B8A6;
+  --color-teal-600: #0D9488;
+  --color-teal-soft: #F0FDFA;
+  --color-canvas: #F7F8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F4F9;
+  --color-border-subtle: #E5E9F2;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748B;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --navy: #0B1730;
+  --royal: #2563EB;
+  --teal: #0D9488;
+  --canvas: #F7F8FC;
+  --surface: #FFFFFF;
+  --surface-muted: #F1F4F9;
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --border: #E5E9F2;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Consistent accessible focus ring */
+*:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* Enterprise subtle shadow utilities */
+.shadow-card {
+  box-shadow: 0 1px 2px rgba(11, 23, 48, 0.04), 0 0 0 1px rgba(229, 233, 242, 0.9);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 6px 18px -6px rgba(11, 23, 48, 0.09), 0 1px 2px rgba(11, 23, 48, 0.04);
+}
+
+.shadow-elevated {
+  box-shadow: 0 18px 48px -12px rgba(11, 23, 48, 0.18), 0 4px 12px rgba(11, 23, 48, 0.06);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dot-grid backdrop for auth/hero surfaces */
+.bg-grid-subtle {
+  background-image: radial-gradient(rgba(11, 23, 48, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes quotePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(37, 99, 235, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
+}
+
+.quote-active {
+  animation: quotePulse 1s ease-out 2;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #EEF2F7 25%, #F8FAFC 50%, #EEF2F7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 160ms ease-out;
+}
+
+/* Subtle custom scrollbars for split-screen panes */
+.pane-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.pane-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pane-scroll::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+.pane-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #94A3B8;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
